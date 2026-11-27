@@ -48,7 +48,7 @@ export default function App() {
             </LinkPreview>
             ,
           </span>{" "}
-          making garbage pickup a little less messy and even fun?
+          making garbage pickup a little less messy.
         </h1>
         {/* The counter drops to its own line when the two don't fit. */}
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground min-[360px]:text-base sm:mt-6 sm:text-lg short:mt-2 short:text-sm">
