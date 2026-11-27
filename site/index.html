@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kevin Keen</title>
+    <meta
+      name="description"
+      content="A Product Designer at GFL, making garbage pickup a little less messy and even fun? New portfolio under construction."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kevin Keen · Product Designer" />
+    <meta
+      property="og:description"
+      content="A Product Designer at GFL, making garbage pickup a little less messy and even fun?"
+    />
+    <meta property="og:url" content="https://thekeendesigns.github.io/" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <script>
+      // Match the device's light or dark setting before the first paint.
+      if (matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.classList.add("dark")
+      }
+    </script>
+    <style>
+      /* Inline, so the loader never waits on any other file. */
+      :root {
+        --loader-bg: #fff;
+        --loader-fg: #0a0a0a;
+        --loader-track: rgb(0 0 0 / 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --loader-bg: #0a0a0a;
+          --loader-fg: #fafafa;
+          --loader-track: rgb(255 255 255 / 0.15);
+        }
+      }
+      html.is-loading {
+        background: var(--loader-bg);
+      }
+      .is-loading #root {
+        visibility: hidden;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: var(--loader-bg);
+        color: var(--loader-fg);
+        font: 12px/1 ui-sans-serif, system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s,
+          visibility 0.3s;
+      }
+      #loader.is-visible {
+        opacity: 1;
+        visibility: visible;
+      }
+      #loader a {
+        color: inherit;
+      }
+      #loader-track {
+        width: min(240px, 60vw);
+        height: 2px;
+        background: var(--loader-track);
+      }
+      #loader-fill {
+        height: 100%;
+        background: var(--loader-fg);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loader {
+          transition: none;
+        }
+      }
+    </style>
+    <!-- Microsoft Clarity (live site only) -->
+    <script>
+      if (location.hostname === "thekeendesigns.github.io") {
+        ;(function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              ;(c[a].q = c[a].q || []).push(arguments)
+            }
+          t = l.createElement(r)
+          t.async = 1
+          t.src = "https://www.clarity.ms/tag/" + i
+          y = l.getElementsByTagName(r)[0]
+          y.parentNode.insertBefore(t, y)
+        })(window, document, "clarity", "script", "nk52t73fdb")
+      }
+    </script>
+  </head>
+  <body>
+    <div id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+      <span id="loader-value">0%</span>
+      <div id="loader-track"><div id="loader-fill"></div></div>
+    </div>
+    <script>
+      // Shows a progress bar only when loading is slow. The app reports back
+      // through window.pageLoader (see src/lib/page-load.ts). Between those
+      // reports the number creeps forward, so it is an estimate, not a byte count.
+      ;(function () {
+        var SHOW_AFTER = 500 // ms from navigation; faster loads never see it
+        var GIVE_UP_AFTER = 20000
+        var root = document.documentElement
+        var loader = document.getElementById("loader")
+        var label = document.getElementById("loader-value")
+        var fill = document.getElementById("loader-fill")
+        var reached = 0
+        var shown = 0
+        var visible = false
+        var finished = false
+        root.classList.add("is-loading")
+
+        function reveal() {
+          root.classList.remove("is-loading")
+          loader.classList.remove("is-visible")
+          // Leave time for the fade before removing it.
+          setTimeout(
+            function () {
+              loader.remove()
+            },
+            visible ? 400 : 0,
+          )
+        }
+
+        function tick() {
+          var creep = 90 * (1 - Math.exp(-performance.now() / 5000))
+          var target = finished ? 100 : Math.max(creep, reached)
+          var step = Math.max((target - shown) * 0.12, finished ? 2.5 : 0)
+          shown = Math.min(target, shown + step)
+          var percent = Math.floor(shown)
+          label.textContent = percent + "%"
+          fill.style.transform = "scaleX(" + shown / 100 + ")"
+          loader.setAttribute("aria-valuenow", percent)
+          // Rest on 100% for a moment before showing the page.
+          if (finished && shown >= 100) setTimeout(reveal, 250)
+          else requestAnimationFrame(tick)
+        }
+
+        var showTimer = setTimeout(
+          function () {
+            visible = true
+            loader.classList.add("is-visible")
+            requestAnimationFrame(tick)
+          },
+          Math.max(0, SHOW_AFTER - performance.now()),
+        )
+
+        var giveUpTimer = setTimeout(function () {
+          loader.innerHTML = '<span>This is taking too long. <a href="">Reload</a></span>'
+        }, GIVE_UP_AFTER)
+
+        window.pageLoader = {
+          progress: function (value) {
+            reached = Math.max(reached, Math.min(value, 99))
+          },
+          finish: function () {
+            if (finished) return
+            finished = true
+            clearTimeout(giveUpTimer)
+            if (visible) return
+            clearTimeout(showTimer)
+            reveal()
+          },
+        }
+      })()
+    </script>
+    <div id="root"></div>
+    <noscript>
+      <style>
+        /* Without JavaScript there is nothing to wait for. */
+        #loader {
+          display: none;
+        }
+      </style>
+      <p>
+        A Product Designer at <a href="https://gflenv.com/">GFL</a>, making garbage pickup
+        a little less messy and even fun? New portfolio under construction.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
