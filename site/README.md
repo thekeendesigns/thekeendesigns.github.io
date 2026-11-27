@@ -17,6 +17,8 @@ npm run preview  # serves the built site
 | `src/components/link-preview.tsx` | The hover preview on the GFL link |
 | `src/components/copy-button.tsx` | The Email card: copies the address and shows "Copied" |
 | `src/components/days-counter.tsx` | The "Days since" counter |
+| `src/components/site-header.tsx` | Contact cards, theme toggle and the small-screen menu |
+| `src/lib/use-swipe-left.ts` | The swipe that opens that menu |
 | `index.html`, `src/lib/page-load.ts` | The progress bar shown only on slow loads |
 | `public/assets/*-preview.jpg` | Homepage screenshots shown when hovering the company links |
 | `src/index.css` | Theme colors |

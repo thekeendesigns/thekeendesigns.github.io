@@ -1,19 +1,7 @@
-import { CopyButton } from "@/components/copy-button"
 import { DaysCounter } from "@/components/days-counter"
 import { LinkPreview } from "@/components/link-preview"
 import { NoiseBackground } from "@/components/noise-background"
-import { ThemeToggle } from "@/components/theme-toggle"
-
-const EMAIL = "kevin.keen99@gmail.com"
-
-const LINKS = [
-  { label: "Resume", href: "/assets/Kevin_Keen_Product_Resume.pdf" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/kevin-keen-994b20144/" },
-]
-
-// Every card gets the same size from the grid; the label sits bottom-left.
-const tile =
-  "flex h-14.5 items-end rounded-md border bg-muted/40 px-2 pb-2 text-[0.6875rem] leading-tight uppercase transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-xs short:h-10 short:pb-1.5"
+import { SiteHeader } from "@/components/site-header"
 
 const ABOUT = [
   "Learning - American Sign Language",
@@ -43,33 +31,7 @@ export default function App() {
     <div className="relative grid min-h-svh grid-rows-[1fr_auto_1fr] gap-6 p-[12px] max-[359px]:gap-4 short:gap-2">
       <NoiseBackground />
 
-      <header className="flex items-start justify-between gap-2 self-start">
-        <nav
-          aria-label="Contact"
-          // Two by two on the narrowest phones, otherwise one row.
-          className="grid max-w-64 flex-1 grid-cols-2 gap-0.5 min-[440px]:max-w-126 min-[440px]:grid-cols-4"
-        >
-          <span className={`${tile} font-medium`}>Kevin Keen</span>
-          {LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className={`${tile} text-muted-foreground hover:border-foreground/30 hover:text-foreground`}
-            >
-              {link.label}
-            </a>
-          ))}
-          <CopyButton
-            value={EMAIL}
-            className={`${tile} text-muted-foreground hover:border-foreground/30 hover:text-foreground`}
-          >
-            Email
-          </CopyButton>
-        </nav>
-        <ThemeToggle />
-      </header>
+      <SiteHeader />
 
       <main className="px-1 sm:px-5">
         <h1 className="max-w-[22ch] text-[clamp(min(2.25rem,10vw,10vh),min(6vw,11vh),5.5rem)] portrait:text-[clamp(min(2.25rem,10vw),7.4vw,5.5rem)] leading-[1.04] font-normal tracking-[-0.045em] text-balance">

@@ -20,8 +20,9 @@ async function copyText(text: string) {
     field.value = text
     field.style.position = "fixed"
     field.style.opacity = "0"
-    document.body.append(field)
     const focused = document.activeElement as HTMLElement | null
+    // Beside the button, so copying from inside the menu doesn't close it.
+    ;(focused?.parentElement ?? document.body).append(field)
     field.select()
     const copied = document.execCommand("copy")
     field.remove()
@@ -96,7 +97,7 @@ export function CopyButton({ value, className, children }: CopyButtonProps) {
           <span role="status" className="sr-only">
             {open && (copied ? `Copied ${value}` : `Could not copy. The address is ${value}`)}
           </span>
-          <div ref={tooltipRef} aria-hidden className="pointer-events-none fixed top-0 left-0 z-50">
+          <div ref={tooltipRef} aria-hidden className="pointer-events-none fixed top-0 left-0 z-60">
             <div
               // A new key restarts the entrance on repeat clicks.
               key={clicks}

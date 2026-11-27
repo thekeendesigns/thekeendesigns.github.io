@@ -140,6 +140,13 @@
     }
 }
 
+/* Stops a sideways swipe from also triggering the browser's back or forward. */
+@media (max-width: 474.98px) {
+  html {
+    overscroll-behavior-x: none;
+  }
+}
+
 /* "Under construction" mark: a circle that fills from empty, then starts over. */
 @property --sweep {
   syntax: "<angle>";
