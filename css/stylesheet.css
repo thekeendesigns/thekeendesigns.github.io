@@ -116,7 +116,7 @@ a.link-perseus:hover {
   text-decoration: none;
 }
 a.link-gfl:hover {
-  color: #A3DD00;
+  color: #83B800;
   text-decoration: none;
 }
 
@@ -140,7 +140,6 @@ a.link-gfl:hover {
   z-index: 1;
   border-radius: 32px;
   border: solid 1px rgb(229, 229, 229);
-  width: 1200px;
   height: 52px;
   padding: 0px 24px;
   transition: all 0.3s ease;
@@ -432,7 +431,6 @@ mark {
   flex-wrap: wrap;
 }
 .recentItemsContainer {
-  position: absolute;
   padding: 0px 16px;
   bottom: 0;
   left: 0;
@@ -471,9 +469,7 @@ mark {
   margin-bottom: 32px;
   margin-top: 0px;
 }
-.Home {
-  padding-top: 8rem;
-}
+
 .hello-mob {
   display: flex;
   justify-content: end;
@@ -1563,14 +1559,6 @@ hr {
 }
 
 /*Desktops/Laptops*/
-@media only screen and (min-width: 1200px) {
-  .container {
-    width: 1200px;
-    max-width: 100%;
-    padding-left: 0px;
-    padding-right: 0px;
-  }
-}
 @media only screen and (min-width: 1024px) and (max-width: 1200px) { 
   #navBarContainer {
     width: 96%;
