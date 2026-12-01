@@ -17,6 +17,7 @@ npm run preview  # serves the built site
 | `src/components/link-preview.tsx` | The hover preview on the GFL link |
 | `src/components/copy-button.tsx` | The Email card: copies the address and shows "Copied" |
 | `src/components/days-counter.tsx` | The "Days since" counter |
+| `src/components/last-updated.tsx` | The "Last Updated" month and year |
 | `src/components/site-header.tsx` | Contact cards, theme toggle and the small-screen menu |
 | `src/lib/use-swipe-left.ts` | The swipe that opens that menu |
 | `index.html`, `src/lib/page-load.ts` | The progress bar shown only on slow loads |
@@ -30,6 +31,11 @@ npm run preview  # serves the built site
 `.github/workflows/deploy.yml` (in the repository root) builds this folder and deploys it to
 GitHub Pages on every push to `master`. In the repository, set
 **Settings → Pages → Build and deployment → Source** to **GitHub Actions** first.
+
+## Last Updated
+
+Shows the month and year of the newest commit in the build. Pushing to `master`
+rebuilds the site, so there is nothing to edit by hand.
 
 ## Days since counter
 

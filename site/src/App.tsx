@@ -1,14 +1,8 @@
 import { DaysCounter } from "@/components/days-counter"
+import { LastUpdated } from "@/components/last-updated"
 import { LinkPreview } from "@/components/link-preview"
 import { NoiseBackground } from "@/components/noise-background"
 import { SiteHeader } from "@/components/site-header"
-
-const ABOUT = [
-  "Learning - American Sign Language",
-  "Playing - Basketball",
-  "Reading - Substack Articles",
-  "Fascinating - Macroeconomics",
-]
 
 const PREVIOUSLY = [
   {
@@ -83,13 +77,16 @@ export default function App() {
         </aside>
       </main>
 
-      <footer className="flex items-end justify-between gap-3 self-end text-[0.6875rem] leading-none text-muted-foreground max-[339px]:flex-col-reverse max-[339px]:items-stretch sm:text-xs">
-        <p className="whitespace-nowrap">© {new Date().getFullYear()} Kevin Keen</p>
-        <ul aria-label="About me" className="flex flex-col items-end gap-1.5 short:gap-1">
-          {ABOUT.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      <footer className="flex items-baseline-last justify-between gap-3 self-end text-[0.6875rem] leading-none text-muted-foreground max-[359px]:flex-col-reverse max-[359px]:items-stretch sm:text-xs">
+        {/* Stacked on narrow screens to leave room for the sentence. */}
+        <div className="flex flex-col gap-1.5 whitespace-nowrap sm:flex-row sm:gap-3">
+          <p>© {new Date().getFullYear()} Kevin Keen</p>
+          <LastUpdated className="sm:border-l sm:pl-3" />
+        </div>
+        <p className="max-w-[44ch] text-right leading-normal text-balance">
+          Lately I’ve been learning American Sign Language, playing basketball, reading Substack
+          articles and getting fascinated by macroeconomics.
+        </p>
       </footer>
     </div>
   )

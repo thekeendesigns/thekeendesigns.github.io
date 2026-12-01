@@ -19,16 +19,18 @@ const nonBlockingCss: Plugin = {
   },
 }
 
+function git(...args: string[]) {
+  return execFileSync('git', args, {
+    cwd: fileURLToPath(new URL('.', import.meta.url)),
+    encoding: 'utf8',
+  }).trim()
+}
+
 // Start of the "Days since" count: the date of the commit that
 // first added this folder's index.html, so later deploys don't reset it. Set the
 // LAUNCH_DATE environment variable (YYYY-MM-DD) to choose a different day.
 function launchDate() {
   if (process.env.LAUNCH_DATE) return process.env.LAUNCH_DATE
-  const git = (...args: string[]) =>
-    execFileSync('git', args, {
-      cwd: fileURLToPath(new URL('.', import.meta.url)),
-      encoding: 'utf8',
-    }).trim()
   try {
     // A shallow clone makes the newest commit look like the first one.
     if (git('rev-parse', '--is-shallow-repository') === 'true') {
@@ -44,11 +46,25 @@ function launchDate() {
   }
 }
 
+// "Last Updated": the date (YYYY-MM-DD) of the newest commit being built. Every
+// push to master rebuilds the site, so it follows what has been pushed.
+function lastUpdated() {
+  try {
+    return git('log', '-1', '--format=%cs') || null
+  } catch (error) {
+    if (process.env.CI) throw error
+    return null
+  }
+}
+
 // Only index.html (the landing page) is a build input, so portfolio.html is
 // available on the dev server but is never part of the published site.
 export default defineConfig({
   plugins: [react(), tailwindcss(), nonBlockingCss],
-  define: { __LAUNCH_DATE__: JSON.stringify(launchDate()) },
+  define: {
+    __LAUNCH_DATE__: JSON.stringify(launchDate()),
+    __LAST_UPDATED__: JSON.stringify(lastUpdated()),
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
